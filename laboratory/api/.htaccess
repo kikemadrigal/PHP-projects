@@ -1,0 +1,27 @@
+# por defecto el motor de reescritura está desactivado
+# RewriteEngine on
+
+# Queremos que al escribir en el navegador
+# https://lab.es/api/deliveryNotes/5
+# y que nos lo traduzca a http://lab.es/api/index.php?url=deliveryNote&id=5
+# las siguientes línes son para que no cuente con los archivos
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-l
+# RewriteRule ^(act|deliveryNote)$ index.php?url=$1 [NC,QSA]
+# espero cualquier cosa que va de la a a la z incluyendo los guiones y puede haber 3 caracteres como mínimo
+# RewriteRule ([a-z\-]{3,})$ index.php?url=$1 [NC,QSA]
+# RewriteRule ([a-z\-]+)$ index.php?url=$1 [NC,QSA]
+# RewriteRule (.*)$ index.php?url=$1 [NC,QSA,L]
+
+# Después de la redirección podemos ponerle los modificadores:
+# NC: No Case: que no distinga entre mayúsculas y minúsculas
+# QSA: Query String append: agregar valores recibidos por url en la redirección
+# L: cuando la regla da verdadero no va a ver otra regla más
+
+
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,END]

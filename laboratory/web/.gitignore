@@ -1,0 +1,4 @@
+vendor/
+vendor
+env.php
+.vscode/ftp-sync.json

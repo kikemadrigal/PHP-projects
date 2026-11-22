@@ -1,0 +1,14 @@
+RewriteEngine On
+RewriteBase /
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php?url=$1 [QSA,END]
+
+# Así, /deliveryNote se procesa internamente como index.php?url=deliveryNote,
+#  y el navegador conserva la URL limpia. Esto coincide con el enrutador de index.php, 
+# que busca deliveryNote en el primer segmento.
+# Tu regla actual puede coincidir con el final de la ruta, 
+# pero no excluye archivos existentes ni detiene explícitamente la reescritura. 
+# Para que funcione en producción, instala la regla en el .htaccess de la raíz del sitio y 
+# asegúrate de que Apache permita mod_rewrite y las directivas .htaccess. 
+# No he modificado el archivo; te muestro el bloque para que lo revises.

@@ -1,0 +1,235 @@
+import tkinter as tk
+from tkinter import ttk
+
+
+class LaboratorioApp(tk.Tk):
+	"""Ventana principal del sistema de gestion de actas."""
+
+	COLOR_FONDO = "#f4f6f8"
+	COLOR_PANEL = "#ffffff"
+	COLOR_PRIMARIO = "#155e75"
+	COLOR_PRIMARIO_OSCURO = "#0f4c5c"
+	COLOR_TEXTO = "#173042"
+	COLOR_SECUNDARIO = "#607785"
+
+	def __init__(self):
+		super().__init__()
+		self.title("LIMS-TL | Gestion de actas")
+		self.geometry("1120x700")
+		self.minsize(900, 560)
+		self.configure(bg=self.COLOR_FONDO)
+
+		self.vista_actual = tk.StringVar(value="Inicio")
+		self._crear_estilos()
+		self._crear_interfaz()
+		self._mostrar_vista("Inicio")
+
+	def _crear_estilos(self):
+		estilos = ttk.Style(self)
+		estilos.theme_use("clam")
+		estilos.configure("TFrame", background=self.COLOR_FONDO)
+		estilos.configure("Panel.TFrame", background=self.COLOR_PANEL)
+		estilos.configure(
+			"Titulo.TLabel",
+			background=self.COLOR_PANEL,
+			foreground=self.COLOR_TEXTO,
+			font=("Segoe UI", 22, "bold"),
+		)
+		estilos.configure(
+			"Subtitulo.TLabel",
+			background=self.COLOR_PANEL,
+			foreground=self.COLOR_SECUNDARIO,
+			font=("Segoe UI", 10),
+		)
+		estilos.configure(
+			"Seccion.TLabel",
+			background=self.COLOR_PANEL,
+			foreground=self.COLOR_TEXTO,
+			font=("Segoe UI", 13, "bold"),
+		)
+		estilos.configure(
+			"Dato.TLabel",
+			background=self.COLOR_PANEL,
+			foreground=self.COLOR_TEXTO,
+			font=("Segoe UI", 10),
+		)
+		estilos.configure(
+			"Estado.TLabel",
+			background=self.COLOR_PRIMARIO_OSCURO,
+			foreground="#d9f0f2",
+			font=("Segoe UI", 9),
+		)
+		estilos.configure(
+			"Nav.TButton",
+			background=self.COLOR_PRIMARIO,
+			foreground="#ffffff",
+			borderwidth=0,
+			padding=(15, 10),
+			font=("Segoe UI", 10, "bold"),
+		)
+		estilos.map(
+			"Nav.TButton",
+			background=[("active", "#0e7490"), ("pressed", "#083344")],
+		)
+		estilos.configure(
+			"Metric.TFrame",
+			background="#e8f3f5",
+			relief="flat",
+		)
+		estilos.configure(
+			"MetricNumber.TLabel",
+			background="#e8f3f5",
+			foreground=self.COLOR_PRIMARIO_OSCURO,
+			font=("Segoe UI", 24, "bold"),
+		)
+		estilos.configure(
+			"MetricLabel.TLabel",
+			background="#e8f3f5",
+			foreground=self.COLOR_SECUNDARIO,
+			font=("Segoe UI", 9),
+		)
+
+	def _crear_interfaz(self):
+		encabezado = tk.Frame(self, bg=self.COLOR_PRIMARIO_OSCURO, height=76)
+		encabezado.pack(fill="x")
+		encabezado.pack_propagate(False)
+
+		marca = tk.Frame(encabezado, bg=self.COLOR_PRIMARIO_OSCURO)
+		marca.pack(side="left", padx=(24, 20))
+		tk.Label(
+			marca,
+			text="LIMS-TL",
+			bg=self.COLOR_PRIMARIO_OSCURO,
+			fg="#ffffff",
+			font=("Segoe UI", 18, "bold"),
+		).pack(anchor="w")
+		tk.Label(
+			marca,
+			text="Gestion de actas de laboratorio",
+			bg=self.COLOR_PRIMARIO_OSCURO,
+			fg="#b9d9df",
+			font=("Segoe UI", 9),
+		).pack(anchor="w")
+
+		navegacion = tk.Frame(encabezado, bg=self.COLOR_PRIMARIO_OSCURO)
+		navegacion.pack(side="right", padx=18)
+		for nombre in (
+			"Laboratorio",
+			"Albaranes",
+			"Actas",
+			"Ensayos",
+			"Clientes",
+			"Facturacion",
+		):
+			ttk.Button(
+				navegacion,
+				text=nombre,
+				style="Nav.TButton",
+				command=lambda vista=nombre: self._mostrar_vista(vista),
+			).pack(side="left", padx=2)
+
+		cuerpo = ttk.Frame(self, padding=(28, 26, 28, 20))
+		cuerpo.pack(fill="both", expand=True)
+		self.panel = ttk.Frame(cuerpo, style="Panel.TFrame", padding=34)
+		self.panel.pack(fill="both", expand=True)
+
+		barra_estado = ttk.Label(
+			self,
+			textvariable=self.vista_actual,
+			style="Estado.TLabel",
+			anchor="w",
+			padding=(24, 7),
+		)
+		barra_estado.pack(fill="x", side="bottom")
+
+	def _mostrar_vista(self, vista):
+		self.vista_actual.set("Modulo activo: " + vista)
+		for widget in self.panel.winfo_children():
+			widget.destroy()
+
+		if vista == "Inicio":
+			self._crear_inicio()
+			return
+
+		ttk.Label(self.panel, text=vista, style="Titulo.TLabel").pack(anchor="w")
+		ttk.Label(
+			self.panel,
+			text="Gestiona la informacion de este modulo desde aqui.",
+			style="Subtitulo.TLabel",
+		).pack(anchor="w", pady=(5, 28))
+
+		tabla = ttk.Frame(self.panel, style="Panel.TFrame")
+		tabla.pack(fill="both", expand=True)
+		ttk.Label(tabla, text="Registros recientes", style="Seccion.TLabel").pack(
+			anchor="w", pady=(0, 12)
+		)
+		columnas = ("codigo", "nombre", "estado")
+		listado = ttk.Treeview(tabla, columns=columnas, show="headings", height=10)
+		listado.heading("codigo", text="Codigo")
+		listado.heading("nombre", text="Descripcion")
+		listado.heading("estado", text="Estado")
+		listado.column("codigo", width=120, anchor="center")
+		listado.column("nombre", width=420)
+		listado.column("estado", width=180, anchor="center")
+		listado.pack(fill="x")
+		for indice in range(1, 4):
+			listado.insert(
+				"",
+				"end",
+				values=(f"{vista[:3].upper()}-{indice:03d}", f"Registro de {vista.lower()} {indice}", "Pendiente"),
+			)
+
+	def _crear_inicio(self):
+		ttk.Label(self.panel, text="Panel de control", style="Titulo.TLabel").pack(
+			anchor="w"
+		)
+		ttk.Label(
+			self.panel,
+			text="Consulta el estado general del laboratorio y accede a cada modulo.",
+			style="Subtitulo.TLabel",
+		).pack(anchor="w", pady=(5, 30))
+
+		metricas = ttk.Frame(self.panel, style="Panel.TFrame")
+		metricas.pack(fill="x", pady=(0, 34))
+		for valor, etiqueta in (
+			("24", "Actas abiertas"),
+			("18", "Albaranes pendientes"),
+			("42", "Ensayos registrados"),
+			("09", "Facturas del mes"),
+		):
+			tarjeta = ttk.Frame(metricas, style="Metric.TFrame", padding=(18, 15))
+			tarjeta.pack(side="left", fill="both", expand=True, padx=(0, 12))
+			ttk.Label(tarjeta, text=valor, style="MetricNumber.TLabel").pack(
+				anchor="w"
+			)
+			ttk.Label(tarjeta, text=etiqueta, style="MetricLabel.TLabel").pack(
+				anchor="w", pady=(2, 0)
+			)
+
+		ttk.Label(self.panel, text="Actividad reciente", style="Seccion.TLabel").pack(
+			anchor="w", pady=(0, 12)
+		)
+		actividad = ttk.Treeview(
+			self.panel,
+			columns=("fecha", "evento", "responsable"),
+			show="headings",
+			height=7,
+		)
+		actividad.heading("fecha", text="Fecha")
+		actividad.heading("evento", text="Actividad")
+		actividad.heading("responsable", text="Responsable")
+		actividad.column("fecha", width=130, anchor="center")
+		actividad.column("evento", width=560)
+		actividad.column("responsable", width=220)
+		actividad.pack(fill="x")
+		for fila in (
+			("25/09/2026", "Acta ACT-021 preparada para revision", "Maria Lopez"),
+			("24/09/2026", "Nuevo albaran ALB0000010 registrado", "Carlos Ruiz"),
+			("23/09/2026", "Factura FAC-009 marcada como contabilizada", "Ana Garcia"),
+		):
+			actividad.insert("", "end", values=fila)
+
+
+if __name__ == "__main__":
+	app = LaboratorioApp()
+	app.mainloop()

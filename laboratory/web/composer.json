@@ -1,0 +1,17 @@
+{
+    "name": "tipolisto/lab",
+    "description": "Un sistema de gestión de actas de laboratorio es una solución digital orientada a automatizar la captura de datos, el control de ensayos y la emisión de reportes oficiales (actas o certificados de resultados) bajo normativas estrictas de calidad.",
+    "require": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Tipolisto\\Lab\\": "src/"
+        }
+    },
+    "authors": [
+        {
+            "name": "Murciadevs"
+        }
+    ]
+}
