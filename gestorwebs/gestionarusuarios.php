@@ -24,6 +24,8 @@
 			//echo "<p>Robot detectado..</p>";
 		}else if($_GET['accion']==12){
 			confirmarActivacionPorCorreo($_GET['codigoactivacion'], $_GET['nombreusuario'] );
+		}else if($_GET['accion']==15){
+			actualizarusuarioQueVieneDeRegistrarse($_GET['idusuario']);
 		}else if($_GET['accion']==20){
 			if(!isset($_SESSION['idusuario'])){
 				menuAccederUsuario();
@@ -32,11 +34,10 @@
 				//header("Location: usuarios/usuariosgestionarwebs.php");
 				//echo "<script type='text/javascript'>location.href='".PATHSERVER."gestionarusuarios.php';</script>";
 			}
-			
 		}else if($_GET['accion']==30){
 			enviarMensajeConNuevaClavePorOlvidoDeClave();
-		}else if($_GET['accion']==15){
-			actualizarusuarioQueVieneDeRegistrarse($_GET['idusuario']);
+		}else if($_GET['accion']==40){
+			mostrarMenuBienvenidaUsuario($_SESSION['idusuario']);
 		}
 	}
 	

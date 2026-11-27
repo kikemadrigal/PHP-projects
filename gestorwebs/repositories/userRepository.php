@@ -647,7 +647,7 @@
 									$_SESSION['nivelaccesousuario']=$linea['nivelaccesousuario'];
 									$_SESSION['validadousuario']=$linea['validadousuario'];
 									$mensaje="¡Hola!: ".$usuario;
-									echo "<script type='text/javascript'>location.href='gestionarusuarios.php?mensaje=$mensaje'</script>";
+									echo "<script type='text/javascript'>location.href='gestionarusuarios.php?mensaje=$mensaje&accion=40'</script>";
 								}
 							}else{
 								$mensaje= "La clave del usuario ".$usuario." es incorrecta.";
@@ -913,6 +913,15 @@
 	
 	
 	
+function mostrarMenuBienvenidaUsuario($idusuario){ //accion 40, esta función muestra el menú de bienvenida al usuario una vez que ha iniciado sesión
+		$nombreusuario=obtenerNombreusuario($idusuario);
+		$nivelaccesousuario=obtenerNivelAccesoAtravesDeIdUsuario($idusuario);
+		$mensaje="¡Hola!:".$nombreusuario;
+		echo "<p>".$mensaje."</p>";
+		echo "<p>Tu nivel de acceso es: ".$nivelaccesousuario."</p>";
+		echo "<p><a href='gestionarusuarios.php?accion=5&idusuario=$idusuario'>Editar perfil</a></p>";
+		echo "<p><a href='gestionarusuarios.php?accion=50'>Cerrar sesión</a></p>";
+	}
 	
 	
 	

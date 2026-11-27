@@ -1,5 +1,12 @@
 <?php
-	session_start();
+	//iniciamos la sesión si no está iniciada
+	if(session_status() == PHP_SESSION_NONE){
+		session_start();
+	}
+	error_reporting(E_ALL);
+	ini_set('display_startup_errors', 1);
+	ini_set('display_errors', 1);
+
 	//i_set('session.save_path', './.tmp');
 	require_once('./venv.php');
 	require_once('./Mysql.php');

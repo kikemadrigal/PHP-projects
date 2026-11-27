@@ -82,11 +82,11 @@
 	word-wrap: break-word;
 }
 .contenedorimagenesdewebs {
-	background-color:#FFFFB9;
+	background-color:#f2f2f2;
 	/*float:left;*/
 	width:520px;
-	height:auto;
-	margin: 0 auto;
+	/*height:auto;*/
+	margin: 10px;
 	font-size:14px;
 	/*display:inline;*/
 	/*float:left;*/
@@ -101,6 +101,14 @@
 	-moz-word-wrap: break-word;
 	box-shadow: 5px 5px 0px #666;
 }
+.contenedorcomentariosdewebs2 {
+	background-color:#f2f2f2; 
+	padding:10px; 
+	border-radius:10px; 
+	box-shadow: 0px 0px 10px #888888; 
+	margin:10px
+}
+
 
 .contenedorcomentarios{
 	//width:200px;

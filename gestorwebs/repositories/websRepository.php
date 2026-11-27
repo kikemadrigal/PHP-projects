@@ -77,25 +77,41 @@
 	function dibujarLayoutWebs($webs){
 			$contador=0;
 			foreach ($webs as $posicion=>$web){
-				$bgcolor='#B3FFF3';
-				$contador++;
-				if (($contador%2)==0){
-						$bgcolor='#FAFEB1';
-				}
-				echo "<div class='contenedorimagenesdewebs' >";
-				echo "<center ><a href='http://".$web->getNombreWeb()."' target='_blank' class='tituloweb' >";
-				echo cortarCadena($web->getTituloWeb())."";
-				echo "<br /><span style='color:black; font-size:10px;'>Enlace: ".cortarCadena($web->getNombreWeb())."</span></a>";
-				echo "<br /><pre class='contenedorcomentarios'>".$web->getDescripcionWeb()."</pre>";
-				echo "<br /><a href='http://".$web->getNombreWeb()."' target='_blanck' class='tituloweb' ><img src='imagenes/webs/".$web->getImagenWeb()."'  class='img-responsive' width='500px' /></a></center>";
-				echo "<br /><span>".$web->getMediaVotosWeb()." <a href='".PATHSERVER."gestionarwebs.php?accion=4&idWeb=".$web->getIdWeb()."'> Votar</a></span >";
-				echo "<br /><a href='".PATHSERVER."gestionarwebs.php?accion=1&idWeb=".$web->getIdWeb()." >Detalles...</a><br />";
+				/*echo "<div style='background-color:#f2f2f2; padding:10px; border-radius:10px; box-shadow: 0px 0px 10px #888888;' >";
+				echo "<center ><a href='http://" . $web->getNombreWeb() . "' target='_blank' class='tituloweb' >";
+				echo cortarCadena($web->getTituloWeb()) . "";
+				echo "<br /><span style='color:black; font-size:10px;'>Enlace: " . cortarCadena($web->getNombreWeb()) . "</span></a>";
+				echo "<br /><pre class='contenedorcomentarios'>" . $web->getDescripcionWeb() . "</pre>";
+				//echo "<br /><a href='http://".$web->getNombreWeb()."' target='_blanck' class='tituloweb' ><img src='imagenes/webs/".$web->getImagenWeb()."'  class='img-responsive' width='500px' /></a></center>";
+				echo "<br /><span>" . $web->getMediaVotosWeb() . " <a href='" . PATHSERVER . "gestionarwebs.php?accion=4&idWeb=" . $web->getIdWeb() . "'> Votar</a></span >";
+				echo "<br /><a href='" . PATHSERVER . "gestionarwebs.php?accion=1&idWeb=" . $web->getIdWeb() . " >Detalles...</a><br />";
 				echo "<br />";
-				if($_SESSION['nivelaccesousuario']==1){
-						echo "<a href='".PATHSERVER."adm/admgestionarwebs.php?accion=2&idWeb=".$web->getIdWeb()."'>Editar, <span style='color:red'> solo administrador</span></a>";
+				if ($_SESSION['nivelaccesousuario'] == 1) {
+					echo "<a href='" . PATHSERVER . "adm/admgestionarwebs.php?accion=2&idWeb=" . $web->getIdWeb() . "'>Editar, <span style='color:red'> solo administrador</span></a>";
 				}
-				echo "</div>";
-				echo "<br />";
+				echo "</div>";*/
+				?>
+				<div class='contenedorimagenesdewebs' >
+					<center>
+						<a href="<?php echo $web->getNombreWeb(); ?>" target="_blank" class="tituloweb" ><?php echo cortarCadena($web->getTituloWeb()); ?></a>
+						<br />
+						<span style='color:black; font-size:10px;'>Enlace: <?php echo cortarCadena($web->getNombreWeb()); ?></span></a>
+						<br />
+						<pre class='contenedorcomentarios'><?php echo $web->getDescripcionWeb(); ?></pre>
+						<br />
+						<span><?php echo $web->getMediaVotosWeb(); ?> <a href="<?php echo PATHSERVER; ?>gestionarwebs.php?accion=4&idWeb=<?php echo $web->getIdWeb(); ?>">Votar</a></span>
+						<br />
+						<a href="<?php echo PATHSERVER; ?>gestionarwebs.php?accion=1&idWeb=<?php echo $web->getIdWeb(); ?>">Detalles...</a>
+						<br />
+						<?php
+						if (isset($_SESSION) && $_SESSION['nivelaccesousuario'] == 1) {
+							echo "<a href='" . PATHSERVER . "adm/admgestionarwebs.php?accion=2&idWeb=" . $web->getIdWeb() . "'>Editar, <span style='color:red'> solo administrador</span></a>";
+						}
+						?>					
+					</center>
+					<br />
+				</div>
+				<?php
 			}
 	}
 
@@ -361,7 +377,7 @@
 								echo "</table>";
 								
 								echo "<br /><pre class='contenedorcomentarios'>".$web->getDescripcionWeb()."</pre>";
-								echo "<br /><a href='http://".$web->getNombreWeb()."' target='_blanck' class='tituloweb' ><img src='".PATHSERVER."imagenes/webs/".$web->getImagenWeb()."' width='500px' /></a>";
+								//echo "<br /><a href='http://".$web->getNombreWeb()."' target='_blanck' class='tituloweb' ><img src='".PATHSERVER."imagenes/webs/".$web->getImagenWeb()."' width='500px' /></a>";
 								echo "<br /><span>".$web->getMediaVotosWeb()." <a href='".PATHSERVER."gestionarwebs.php?accion=4&idWeb=".$web->getIdWeb()."'> Votar</a></span>";
 								
 								echo "<br /><a href='".PATHSERVER."gestionarwebs.php?accion=1&idWeb=".$web->getIdWeb()." >Detalles...</a><br />";
@@ -371,8 +387,9 @@
 								}
 							echo "</div>";
 							echo "</center>";
+							echo "<hr />";
 							//require_once ('Mobile_Detect.php');
-							$detect = new Mobile_Detect();
+							/*$detect = new Mobile_Detect();
 							if ($detect->isMobile()==false) {
 								$url="http://".$web->getNombreWeb();
 								$existe=url_exists($url);
@@ -383,7 +400,7 @@
 								}else{
 									echo "<p>No se pudo abrir el enlace";
 								}
-							}
+							}*/
 							
 				}
 				/*pedirComentarioCategoria($idCategoria);
@@ -1001,7 +1018,7 @@ function dibujarLayoutCategoriasMostrandoLaCategoriaAsignada($categoriaAsignada)
 
 	function crearNuevoWeb(){
 		?>
-		<form method='post' action='".PATHSERVER."gestionarwebs.php' class='form-horizontal'>
+		<form method='post' action='<?php echo PATHSERVER; ?>gestionarwebs.php' class='form-horizontal'>
 		
 			<div class='form-group' >
 		             <label for='nombreWeb' class='control-label col-md-2'>URL o direccion web:</label>
@@ -1090,7 +1107,7 @@ function dibujarLayoutCategoriasMostrandoLaCategoriaAsignada($categoriaAsignada)
 	
 			$bd->desconectar();
 			$mensaje="Web ".$nombreCortado." nueva insertada.";
-			echo "<script type='text/javascript'>location.href='".PATHSERVER."usuariosgestionarwebs.php?mensaje=".$mensaje."';</script>";
+			echo "<script type='text/javascript'>location.href='".PATHSERVER."gestionarcategorias.php?accion=4&idCategoria=".$_POST['categoriaweb']."&mensaje=".$mensaje."';</script>";
 		}
 	}
 	
@@ -1218,13 +1235,13 @@ function actualizarWeb($idWeb){
 
 	function borrarWeb($idWeb){
 		//borramos la foto del servidor
-		$nombreFoto=obtenerNombreFotoWeb($idWeb);
-		$pathFoto=$_SERVER['DOCUMENT_ROOT']."/gestorwebs/imagenes/webs/".$nombreFoto;
+		//$nombreFoto=obtenerNombreFotoWeb($idWeb);
+		//$pathFoto=$_SERVER['DOCUMENT_ROOT']."/gestorwebs/imagenes/webs/".$nombreFoto;
 		//echo "El nombre de la foto es: ".PATHSERVER."imagenes/webs/".$nombreFoto;
-		if(file_exists($pathFoto)){
+		//if(file_exists($pathFoto)){
 			//sinimagen1.jpg
 			//sinimagen1.jpg
-			if($nombreFoto!="sinimagen1.jpg" && $nombreFoto!="sinimagen.jpg" && $nombreFoto!='')unlink(PATHSERVER."imagenes/webs/".$nombreFoto);
+			//if($nombreFoto!="sinimagen1.jpg" && $nombreFoto!="sinimagen.jpg" && $nombreFoto!='')unlink(PATHSERVER."imagenes/webs/".$nombreFoto);
 			//Borramos la foto de la base de datos
 			$bd= new mysqlusuarios();
 			$bd->conectar_mysql();
@@ -1232,9 +1249,9 @@ function actualizarWeb($idWeb){
 			$bd->ejecutar_sql($sql);
 			$bd->desconectar();
 			$mensaje=obtenerNombreWeb($idWeb)." deleted. ";
-		}else{
-			$mensaje.="La foto ".$pathFoto." no existe y no se pudo borrar la foto del servidor.";
-		}
+		//}else{
+			//$mensaje.="La foto ".$pathFoto." no existe y no se pudo borrar la foto del servidor.";
+		//}
 		echo "<script type='text/javascript'>location.href='".PATHSERVER."gestionarwebs.php?accion=9&mensaje=$mensaje'</script>";
 	}
 	

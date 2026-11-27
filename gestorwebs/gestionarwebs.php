@@ -2,7 +2,7 @@
 	include_once('includes/document-start.php');
 
 	//Si no se especifica una acción es como si pincharas en el menu superior
-	if(!isset($_GET['accion'])){
+	if(!isset($_GET['accion']) && !isset($_POST['accion'])){
 		$TAMANO_PAGINA = 3;
 		$pagina=1;
 		if(isset($_GET["pagina"])){
@@ -21,7 +21,7 @@
 		paginacion($_GET['idCategoria'], $inicio, $TAMANO_PAGINA);
 		dibujarLayoutWebsConArray($webs, $_GET['idCategoria'], $inicio, $TAMANO_PAGINA);
 		
-	}else{
+	}else if (isset($_GET['accion'])){
 		if ($_GET['accion']==1){
 			crearNuevoWeb();
 		}else if($_GET['accion']==2){
@@ -50,10 +50,7 @@
 		}else if($_GET['accion']==44){
 			crearNuevaCategoria();
 		}
-	}
-	
-
-	if (isset($_POST['accion'])){
+	}else if (isset($_POST['accion'])){
 		if($_POST['accion'] == 12){
 			aplicarInsercionWeb($_POST);
 		}else if($_POST['accion'] == 22){

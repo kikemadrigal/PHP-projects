@@ -6,7 +6,6 @@
 	if(isset($_COOKIE['idusuario'])){
 		
 	}
-	
 	include_once('includes/document-start.php');
 	$webs=array();
 	$webs=obtenerTodosLasUltimasCincoWebsAdm();

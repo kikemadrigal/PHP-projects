@@ -144,12 +144,15 @@
 		if(isset($_SESSION['idusuario']))$idUsuario=$_SESSION['idusuario'];
 		$basededatos= new Mysql();
 		$basededatos->conectar_mysql();
-		$consulta  = "SELECT nombreweb,tituloweb FROM webs WHERE idCategoria='".$idCategoria."' AND idUsuario='".$idUsuario."' ORDER BY nombreweb";
+		$consulta  = "SELECT idweb,nombreweb,tituloweb FROM webs WHERE idCategoria='".$idCategoria."' AND idUsuario='".$idUsuario."' ORDER BY nombreweb";
 		$resultado=$basededatos->ejecutar_sql($consulta);
 		echo "<ul>";
 		while ($linea = mysqli_fetch_array($resultado )) 
 		{
-			echo "<li><a href='http://".$linea['nombreweb']."' target='_blank' ><span style='font-size:12px; color:red'>".$linea['tituloweb']."</span></a></li>";
+			echo "<li><a href='http://".$linea['nombreweb']."' target='_blank' ><span style='font-size:12px; color:red'>"
+				.$linea['tituloweb']."</span></a>"
+				. " | <a href='".PATHSERVER."gestionarwebs.php?accion=2&idWeb=".$linea['idweb']."' title='Editar'><img src='".PATHSERVER."imagenes/actualizar.png' width='20' height='20'/></a>" 
+				. " | <a href='".PATHSERVER."gestionarwebs.php?accion=3&idWeb=".$linea['idweb']."' title='Borrar'><img src='".PATHSERVER."imagenes/eliminar.png' width='20' height='20'/></a></li>";
 		}
 		echo "</ul>";
 		$basededatos->desconectar();
